@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Áudio Lupa — tecnologia assistiva que transforma imagens em texto e texto em voz, direto no dispositivo, sem depender da internet.">
+    <title>Áudio Lupa | Tecnologia assistiva para baixa visão</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Pular para conteúdo (acessibilidade via teclado) -->
+<a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+<!-- Região de anúncios para leitores de tela -->
+<div id="aria-live" aria-live="polite" class="sr-only"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════════════ -->
+<header role="banner">
+    <div class="container">
+        <div class="header-inner">
+
+            <a href="#home" class="logo-mark" aria-label="Áudio Lupa – ir para o início">
+                <img class="brand-logo" src="imagens/Áudio%20Lupa.png" alt="">
+            </a>
+
+            <nav aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#historico">Jornada</a></li>
+                    <li><a href="#integrantes">Equipe</a></li>
+                    <li><a href="#tecnologias">Tecnologia</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════════════ -->
+<main id="conteudo-principal" tabindex="-1" role="main">
+
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section id="home" class="hero" aria-labelledby="titulo-hero" tabindex="-1">
+        <div class="container">
+
+            <div class="hero-eyebrow" aria-label="Startup pré-incubada — em atividade">
+                <span class="dot" aria-hidden="true"></span>
+                Startup pré-incubada · Inovação Assistiva
+            </div>
+
+            <h1 id="titulo-hero">
+                Qualquer texto<br>
+                em <span class="highlight">voz</span>,<br>
+                na palma da mão.
+            </h1>
+
+            <p class="hero-desc">
+                A Áudio Lupa transforma imagens em texto e texto em áudio de alta qualidade —
+                tudo processado localmente no dispositivo, sem precisar de internet e sem
+                comprometer sua privacidade.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#funcionalidades" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    Explorar funcionalidades
+                </a>
+                <a href="#historico" class="btn btn-ghost">Nossa jornada</a>
+            </div>
+
+            <!-- Controles de acessibilidade -->
+            <div class="a11y-bar" role="group" aria-label="Controles de acessibilidade">
+                <button class="a11y-btn" id="btn-contraste"
+                        aria-pressed="false" onclick="toggleContraste()">
+                    ◐ Alto Contraste
+                </button>
+                <button class="a11y-btn" aria-label="Aumentar tamanho do texto"
+                        onclick="ajustarFonte(10)">A+</button>
+                <button class="a11y-btn" aria-label="Diminuir tamanho do texto"
+                        onclick="ajustarFonte(-10)">A−</button>
+            </div>
+
+            <!-- Elemento de assinatura: visualização da reconstrução OCR -->
+            <div class="scan-panel reveal">
+                <div class="scan-panel__frame">
+                    <span class="scan-panel__label" aria-hidden="true">reconstrução via OCR — ordem de leitura</span>
+                    <div class="scan-panel__stage" aria-hidden="true">
+                        <div class="scan-panel__clean">
+                            <span class="line" style="--i:0">Ingredientes</span>
+                            <span class="line" style="--i:1">Farinha de trigo ......... 250g</span>
+                            <span class="line" style="--i:2">Açúcar .................... 120g</span>
+                            <span class="line" style="--i:3">Fermento em pó ............ 10g</span>
+                            <span class="line" style="--i:4">Leite ...................... 300ml</span>
+                        </div>
+                        <div class="scan-panel__fragments">
+                            <span class="frag" style="--x:60%; --y:6%; --r:-6deg; --d:0s">10g</span>
+                            <span class="frag" style="--x:6%; --y:36%; --r:4deg; --d:.4s">250g</span>
+                            <span class="frag" style="--x:68%; --y:58%; --r:-3deg; --d:.9s">300ml</span>
+                            <span class="frag" style="--x:18%; --y:74%; --r:7deg; --d:1.3s">Leite</span>
+                            <span class="frag" style="--x:42%; --y:14%; --r:2deg; --d:.2s">Açúcar</span>
+                            <span class="frag" style="--x:76%; --y:28%; --r:-8deg; --d:.6s">Fermento</span>
+                        </div>
+                        <div class="scan-panel__line"></div>
+                    </div>
+                </div>
+                <p class="scan-panel__caption">
+                    Assim a Áudio Lupa organiza tabelas e rótulos: da leitura bruta da câmera
+                    para a ordem correta, linha a linha — antes de qualquer palavra ser lida em voz alta.
+                </p>
+            </div>
+
+            <!-- Estatísticas do projeto -->
+            <div class="stats-bar" aria-label="Destaques do projeto">
+                <div class="stat-item">
+                    <div class="stat-value">100<span>%</span></div>
+                    <div class="stat-label">Processamento local</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0<span>kb</span></div>
+                    <div class="stat-label">Dados enviados à nuvem</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1+</div>
+                    <div class="stat-label">Anos de desenvolvimento</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ── FUNCIONALIDADES ───────────────────────────────────── -->
+    <section id="funcionalidades" class="section" aria-labelledby="titulo-func" tabindex="-1">
+        <div class="container">
+
+            <p class="section-eyebrow" aria-hidden="true">O que fazemos</p>
+            <h2 class="section-title" id="titulo-func">Tecnologia que trabalha para você</h2>
+            <p class="section-lead">
+                Cada funcionalidade foi pensada para remover barreiras —
+                não para criar novas dependências.
+            </p>
+
+            <div class="features-grid">
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <h3>OCR Inteligente</h3>
+                    <p>Reconhece e reconstrói textos a partir de imagens com alta precisão —
+                       inclusive tabelas, rótulos e documentos complexos, sem nenhuma conexão
+                       à internet.</p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M4 12h2l3-7 4 14 3-9 2 4h2"/>
+                        </svg>
+                    </div>
+                    <h3>Síntese de Voz</h3>
+                    <p>Converte texto em áudio natural em português, com clareza de pronúncia
+                       e velocidade ajustável — tudo gerado localmente no dispositivo,
+                       em formato WAV.</p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/>
+                        </svg>
+                    </div>
+                    <h3>Privacidade Total</h3>
+                    <p>Nenhum dado sai do seu aparelho. A arquitetura offline-first garante
+                       que você tenha controle absoluto sobre suas informações, sempre.</p>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="6.5" r="1.4" fill="currentColor" stroke="none"/>
+                            <path d="M6 10l6 1.5L18 10M12 11.5V21M8.5 21l3.5-4 3.5 4"/>
+                        </svg>
+                    </div>
+                    <h3>Acessibilidade Nativa</h3>
+                    <p>Compatível com leitores de tela, navegação por teclado, alto contraste
+                       e ajuste de tipografia — acessibilidade como padrão, não como opção.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ── HISTÓRICO ─────────────────────────────────────────── -->
+    <section id="historico" class="section" aria-labelledby="titulo-historico" tabindex="-1">
+        <div class="container">
+
+            <p class="section-eyebrow" aria-hidden="true">Nossa jornada</p>
+            <h2 class="section-title" id="titulo-historico">De uma inquietação a uma missão</h2>
+            <p class="section-lead">
+                A Áudio Lupa nasceu da observação de barreiras reais — e da convicção de que
+                tecnologia deve servir a pessoas, não o contrário.
+            </p>
+
+            <div class="timeline" role="list">
+
+                <div class="timeline-item reveal" role="listitem">
+                    <div class="timeline-year" aria-label="Origem do projeto">Origem</div>
+                    <div class="timeline-line-wrap" aria-hidden="true">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-connector"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>A semente</h3>
+                        <p>Uma educadora e psicopedagoga observa de perto as barreiras cotidianas
+                           enfrentadas por estudantes com dificuldades visuais. Surge a pergunta:
+                           como transformar o celular em uma ponte real para a inclusão?</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal" role="listitem">
+                    <div class="timeline-year" aria-label="Fase de desenvolvimento">Projeto</div>
+                    <div class="timeline-line-wrap" aria-hidden="true">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-connector"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Engenharia com propósito</h3>
+                        <p>A ideia conceitual evolui para desenvolvimento rigoroso. Foco em
+                           reconstrução de estruturas complexas — tabelas, rótulos, documentos —
+                           com processamento 100% local para garantir privacidade e autonomia.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal" role="listitem">
+                    <div class="timeline-year" aria-label="Situação atual">Hoje</div>
+                    <div class="timeline-line-wrap" aria-hidden="true">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-connector"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Pré-incubação</h3>
+                        <p>O ecossistema assistivo toma forma como startup pré-incubada, com uma
+                           plataforma robusta que alia visão computacional, síntese de voz e
+                           design inclusivo para democratizar o acesso à informação.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ── INTEGRANTES ───────────────────────────────────────── -->
+    <section id="integrantes" class="section" aria-labelledby="titulo-equipe" tabindex="-1">
+        <div class="container">
+
+            <p class="section-eyebrow" aria-hidden="true">Quem faz acontecer</p>
+            <h2 class="section-title" id="titulo-equipe">A equipe por trás da missão</h2>
+            <p class="section-lead">
+                Unimos engenharia e pedagogia porque acreditamos que tecnologia inclusiva
+                nasce do cruzamento entre esses dois mundos.
+            </p>
+
+            <div class="team-grid">
+
+                <article class="team-card reveal">
+                    <div class="team-avatar" aria-hidden="true">SH</div>
+                    <h3>Sherlon Cristina De Bastiani</h3>
+                    <p class="team-role">Professora · Psicopedagoga</p>
+                    <p>Idealizadora do projeto. Responsável pela fundamentação pedagógica,
+                       pela experiência de aprendizado assistivo e pela validação de
+                       usabilidade inclusiva junto a educadores e estudantes.</p>
+                </article>
+
+                <article class="team-card reveal">
+                    <div class="team-avatar" aria-hidden="true">AF</div>
+                    <h3>Andrei Augusto Fransozi</h3>
+                    <p class="team-role">Desenvolvedor · Engenheiro de Computação</p>
+                    <p>Responsável pela arquitetura de software, processamento local e
+                       implementação dos sistemas de visão computacional e síntese de voz
+                       da plataforma.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ── TECNOLOGIAS ───────────────────────────────────────── -->
+    <section id="tecnologias" class="section" aria-labelledby="titulo-tech" tabindex="-1">
+        <div class="container">
+
+            <p class="section-eyebrow" aria-hidden="true">Arquitetura</p>
+            <h2 class="section-title" id="titulo-tech">Tecnologia com propósito</h2>
+            <p class="section-lead">
+                A filosofia do processamento local está no centro de cada decisão técnica.
+                Uma ferramenta assistiva deve funcionar em qualquer cenário — com ou sem internet.
+            </p>
+
+            <div class="tech-grid">
+
+                <div class="tech-item reveal">
+                    <div class="tech-badge" aria-hidden="true">OCR</div>
+                    <div>
+                        <h4>Reconhecimento Óptico</h4>
+                        <p>Extração e reconstrução inteligente de textos, tabelas e rótulos
+                           diretamente no dispositivo, sem nuvem.</p>
+                    </div>
+                </div>
+
+                <div class="tech-item reveal">
+                    <div class="tech-badge" aria-hidden="true">TTS</div>
+                    <div>
+                        <h4>Síntese de Voz</h4>
+                        <p>Conversão texto-voz em alta fidelidade com saída em
+                           <code>.wav</code>, preservando máxima clareza sonora.</p>
+                    </div>
+                </div>
+
+                <div class="tech-item reveal">
+                    <div class="tech-badge" aria-hidden="true">NATIVO</div>
+                    <div>
+                        <h4>Desenvolvimento Nativo</h4>
+                        <p>Interface construída com tecnologias modernas, com total
+                           compatibilidade com leitores de tela e performance fluida.</p>
+                    </div>
+                </div>
+
+                <div class="tech-item reveal">
+                    <div class="tech-badge" aria-hidden="true">0KB</div>
+                    <div>
+                        <h4>Offline-First</h4>
+                        <p>Soberania digital total: zero dependência de servidores externos,
+                           zero coleta de dados. A autonomia é do usuário.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+    <div class="container">
+
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="logo-mark" aria-label="Áudio Lupa - voltar ao início">
+                    <img class="brand-logo" src="imagens/Áudio%20Lupa.png" alt="">
+                </a>
+                <p>Tecnologia assistiva que coloca a autonomia de volta nas mãos de quem mais precisa.</p>
+                <p>Áudio Lupa: leitura acessível para todos.</p>
+
+                <div class="footer-social">
+                    <span>Redes</span>
+                    <a class="social-icon" href="https://www.instagram.com/audio_lupa/" target="_blank" rel="noopener" aria-label="Instagram da Áudio Lupa">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="privacidade.html">Política de Privacidade</a></li>
+                    <li><a href="/contato">Suporte Assistivo</a></li>
+                    <li><a href="https://wa.me/5549989121517?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20%C3%81udio%20Lupa." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#integrantes">Equipe</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Áudio Lupa. Todos os direitos reservados.</p>
+            <p>Feito com propósito em Santa Catarina, Brasil 🇧🇷</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- Script (carregado ao final para não bloquear a renderização) -->
+<script src="script.js"></script>
+
+</body>
+</html>
