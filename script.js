@@ -85,7 +85,40 @@ function ajustarFonte(delta) {
 })();
 
 
-/* ─── 3. SMOOTH SCROLL ────────────────────────────────────── */
+/* ─── 3. MENU MOBILE ─────────────────────────────────────── */
+
+(function initMobileMenu() {
+    const button = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('menu-principal');
+    if (!button || !nav) return;
+
+    function fecharMenu() {
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Abrir menu');
+        nav.classList.remove('menu-open');
+    }
+
+    button.addEventListener('click', () => {
+        const aberto = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', aberto ? 'false' : 'true');
+        button.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+        nav.classList.toggle('menu-open', !aberto);
+    });
+
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            fecharMenu();
+            button.focus();
+        }
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 860) fecharMenu();
+    });
+})();
+
+
+/* ─── 4. SMOOTH SCROLL ────────────────────────────────────── */
 
 /**
  * Rolagem suave para links âncora internos (#section).
